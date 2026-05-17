@@ -6,6 +6,6 @@
 <footer class="text-center mt-4">
   <hr>
   <p class="mb-1">Dosen Pengampu: Pak Nasrul, S.Kom., M.Kom.</p>
-  <p class="mb-1">Nama: Irfan Mardiansyah | NIM: 0110125097 | Prodi: Sistem Informasi</p>
+  <p class="mb-1">Nama: Helmi Wirata | NIM: 0110125048 | Prodi: Sistem Informasi</p>
   <small class="text-muted">© 2026 STT Terpadu Nurul Fikri</small>
 </footer>
