@@ -13,34 +13,36 @@
             </div>
         @endif
         <h5 class="card-title">Form Staff</h5>
-        <!-- No Labels Form -->
-        <form class="row g-3" method="POST" action="{{ route('staff.store') }}"
-            enctype="multipart/form-data">
+        
+        <form class="row g-3" method="POST" action="{{ route('staff.store') }}" enctype="multipart/form-data">
             @csrf
+            
+            <!-- NIP -->
             <div class="col-md-12">
-                <label for="basic-url" class="form-label">NIP</label>
-                <input type="text" class="form-control" name="nip"
-                    value="" placeholder="NIP">
+                <label class="form-label">NIP</label>
+                <input type="text" class="form-control" name="nip" value="{{ old('nip') }}" placeholder="NIP">
                 @error('nip')
-                    <div class="invalid-feedback">{{ $message }}</div>
+                    <div class="text-danger small mt-1">{{ $message }}</div>
                 @enderror
             </div>
+
+            <!-- Nama Staff -->
             <div class="col-md-12">
-                <label for="basic-url" class="form-label">Nama</label>
-                <input type="text" class="form-control" name="nama"
-                    value="" placeholder="Nama Staff">
+                <label class="form-label">Nama</label>
+                <input type="text" class="form-control" name="nama" value="{{ old('nama') }}" placeholder="Nama Staff">
                 @error('nama')
-                    <div class="invalid-feedback">{{ $message }}</div>
+                    <div class="text-danger small mt-1">{{ $message }}</div>
                 @enderror
             </div>
             
+            <!-- Jenis Kelamin -->
             <div class="col-md-12">
-                <fieldset class="row mb-3r">
-                    <label for="basic-url" class="form-label">Jenis Kelamin</label>
+                <fieldset class="row mb-3">
+                    <label class="form-label">Jenis Kelamin</label>
                     <div class="col-sm-10">
-                        @foreach($ar_gender as $g )
+                        @foreach($ar_gender as $g)
                             <div class="form-check">
-                                <input class="form-check-input" type="radio" name="gender" value=" {{ $g }}" >
+                                <input class="form-check-input" type="radio" name="gender" value="{{ $g }}" {{ old('gender') == $g ? 'checked' : '' }}>
                                 <label class="form-check-label">
                                     {{ $g }}
                                 </label>
@@ -49,37 +51,41 @@
                     </div>
                 </fieldset>
                 @error('gender')
-                    <font color="red">{{ $message }}</font>
+                    <div class="text-danger small">{{ $message }}</div>
                 @enderror 
             </div>
             
+            <!-- Alamat -->
             <div class="col-12">
-                <label for="basic-url" class="form-label">Alamat</label>
-                <textarea class="form-control" 
-                 name="alamat" cols="50" rows="5"></textarea>
-                 @error('alamat')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                 @enderror  
+                <label class="form-label">Alamat</label>
+                <textarea class="form-control" name="alamat" cols="50" rows="5" placeholder="Alamat">{{ old('alamat') }}</textarea>
+                @error('alamat')
+                    <div class="text-danger small mt-1">{{ $message }}</div>
+                @enderror  
             </div>
-            <div class="col-md-12">
-                <input type="text" class="form-control" 
-                 name="email" value="" placeholder="Email">
-                 @error('email')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                 @enderror  
-            </div>
-            <div class="col-md-12">
-                <label for="basic-url" class="form-label">Foto</label>
-                
-                <input type="file" class="form-control" name="foto">
 
+            <!-- Email -->
+            <div class="col-md-12">
+                <label class="form-label">Email</label>
+                <input type="text" class="form-control" name="email" value="{{ old('email') }}" placeholder="Email">
+                @error('email')
+                    <div class="text-danger small mt-1">{{ $message }}</div>
+                @enderror  
+            </div>
+
+            <!-- Foto -->
+            <div class="col-md-12">
+                <label class="form-label">Foto</label>
+                <input type="file" class="form-control" name="foto">
                 @error('foto')
-                    <div class="invalid-feedback d-block">
+                    <div class="text-danger small mt-1">
                         {{ $message }}
                     </div>
                 @enderror
             </div>
-            <div class="text-center">
+
+            <!-- Tombol Aksi -->
+            <div class="text-center mt-4">
                 <button type="submit" class="btn btn-primary btn-sm">Simpan</button>
                 <a href="{{ url('/staff') }}" class="btn btn-secondary btn-sm">Batal</a>
             </div>

@@ -28,27 +28,25 @@ $no = 1;
             <tr>
 
                 <!-- No -->
-                <th scope="row">{{ $no++ }}</th>
+                <th scope="row" class="text-center">{{ $no++ }}</th>
 
                 <!-- Data -->
                 <td>{{ $row->nip }}</td>
-                <td>{{ $row->nama }}</td>
-                <td>{{ $row->gender }}</td>
+                <td>{{ $row->name }}</td> <!-- SUDAH DIUBAH KE $row->name -->
+                <td class="text-center">{{ $row->gender }}</td>
                 <td>{{ $row->email }}</td>
 
                 <!-- Foto -->
                 <td class="text-center">
-
                     <img src="{{ asset('storage/' . ($row->foto ?? 'profile.jpg')) }}"
                          width="80"
                          height="80"
                          class="img-thumbnail object-fit-cover"
                          alt="Foto Staff">
-
                 </td>
 
                 <!-- Action -->
-                <td>
+                <td class="text-center">
                     <form onsubmit="return confirm('Apakah Anda Yakin ?');"
                           action="{{ route('staff.destroy', $row->id) }}"
                           method="POST">
@@ -59,21 +57,18 @@ $no = 1;
                         <a class="btn btn-info btn-sm"
                            href="{{ route('staff.show', $row->id) }}"
                            title="Detail Staff">
-
                             <i class="bi bi-eye"></i>
                         </a>
 
                         <a class="btn btn-warning btn-sm"
                            href="{{ route('staff.edit', $row->id) }}"
                            title="Ubah Staff">
-
                             <i class="bi bi-pencil-fill"></i>
                         </a>
 
                         <button type="submit"
                                 class="btn btn-danger btn-sm"
                                 title="Hapus Staff">
-
                             <i class="bi bi-trash"></i>
                         </button>
                     </form>

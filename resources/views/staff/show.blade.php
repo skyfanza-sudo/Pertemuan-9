@@ -7,14 +7,14 @@
       <div class="col-md-4 d-flex align-items-center justify-content-center p-3">
         <img src="{{ asset('storage/' . ($row->foto ?? 'profile.jpg')) }}"
              class="img-fluid rounded img-thumbnail"
-             alt="..."
+             alt="Foto Staff"
              width="180">
       </div>
 
       <div class="col-md-8">
         <div class="card-body">
           <h5 class="card-title fw-bold border-bottom pb-2 mb-3">Detail Staff</h5>
-          <p class="card-text">Nama: {{ $row->nama }}</p>
+          <p class="card-text">Nama: {{ $row->name }}</p> <!-- SUDAH DIUBAH KE $row->name -->
           <p class="card-text">NIP: {{ $row->nip }}</p>
           <p class="card-text">Jenis Kelamin: {{ $row->gender }}</p>
           <p class="card-text">Email: {{ $row->email }}</p>

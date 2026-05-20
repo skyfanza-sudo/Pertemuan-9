@@ -15,8 +15,8 @@ Route::get('/about', function () {
     return view('layouts.about');
 });
 
-Route::get('/contact', function () {
-    return view('layouts.contact');
-});
+Route::get('/login', function () {
+    return view('layouts.login');
+})->name('login');
 
-Route::resource('/staff', StaffController::class);
+Route::resource('staff', StaffController::class);
